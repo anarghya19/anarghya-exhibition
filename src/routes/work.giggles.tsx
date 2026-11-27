@@ -6,7 +6,7 @@ const study = getCaseStudy("giggles");
 
 export const Route = createFileRoute("/work/giggles")({
   head: () => ({ meta: [
-    { title: `${study.title} — Anarghya` },
+    { title: study.slug === "onecare" ? "OneCare" : study.title },
     { name: "description", content: study.tagline },
     { property: "og:title", content: `${study.title} — Anarghya` },
     { property: "og:description", content: study.tagline },

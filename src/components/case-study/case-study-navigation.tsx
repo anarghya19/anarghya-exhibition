@@ -59,8 +59,15 @@ export function CaseStudyNavigation({
     setOpen(false);
     if (!node) return;
     const scroller = document.scrollingElement ?? document.documentElement;
-    const top = node.getBoundingClientRect().top + scroller.scrollTop - 132;
-    scroller.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    const headerHeight = document.querySelector(".case-study-header")?.getBoundingClientRect().height ?? 0;
+    const desktopNav = document.querySelector<HTMLElement>(".case-section-nav");
+    const mobileControl = document.querySelector<HTMLElement>(".case-chapter-current");
+    // Measure the collapsed mobile control, not its temporarily expanded menu.
+    const chapterHeight = desktopNav && getComputedStyle(desktopNav).display !== "none"
+      ? desktopNav.getBoundingClientRect().height
+      : mobileControl?.getBoundingClientRect().height ?? 0;
+    const top = node.getBoundingClientRect().top + window.scrollY - headerHeight - chapterHeight - 12;
+    window.scrollTo({ top: Math.max(0, top), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     const release = () => {
       if (pinned.current !== index) return;
       pinned.current = -1;

@@ -2,11 +2,23 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import "./experiments-gallery.css";
 import { ExperimentGameWindow } from "./experiment-game-window";
 
-type Experiment = { title: string; image: string; video?: string; game?: string; gameReturnLabel?: string; gameHint?: string };
+type Experiment = { title: string; image: string; previewVideo?: string; video?: string; game?: string; gameReturnLabel?: string; gameHint?: string };
 
 function Easel({ experiment }: { experiment: Experiment }) {
   const canvas = useRef<HTMLDivElement & HTMLButtonElement>(null);
   const [gameOpen, setGameOpen] = useState(false);
+  const preview = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const video = preview.current;
+    if (!video) return;
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let visible = false;
+    const update = () => { if (visible && !motion.matches) void video.play().catch(() => {}); else video.pause(); };
+    const observer = new IntersectionObserver(([entry]) => { visible = entry?.isIntersecting ?? false; update(); }, { threshold: .2 });
+    observer.observe(video);
+    motion.addEventListener("change", update);
+    return () => { observer.disconnect(); motion.removeEventListener("change", update); video.pause(); };
+  }, [experiment.previewVideo]);
   const closeGame = useCallback(() => setGameOpen(false), []);
 
   useEffect(() => {
@@ -49,7 +61,7 @@ function Easel({ experiment }: { experiment: Experiment }) {
     };
   }, []);
 
-  const artwork = <><img src={experiment.image} alt="" width={1100} height={860} loading="lazy" decoding="async" /><span className="spotlight" aria-hidden="true" /></>;
+  const artwork = <>{experiment.previewVideo ? <video ref={preview} src={experiment.previewVideo} poster={experiment.image} muted loop playsInline preload="metadata" aria-hidden="true" /> : <img src={experiment.image} alt="" width={1100} height={860} loading="lazy" decoding="async" />}<span className="spotlight" aria-hidden="true" /></>;
   return <article className="exhibit" aria-label={experiment.title}>
     <div className="easel">
       <div className="easel-back-leg" aria-hidden="true" /><div className="leg left" aria-hidden="true" /><div className="leg right" aria-hidden="true" /><div className="crossbar" aria-hidden="true" /><div className="top-peg" aria-hidden="true" />
@@ -76,7 +88,7 @@ export function ExperimentsGallery({ experiments }: { experiments: readonly Expe
       frame = 0;
       const cards = node.querySelectorAll<HTMLElement>(".exhibit");
       const step = cards[1] && cards[0] ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
-      const per = matchMedia("(max-width: 650px)").matches ? 1 : matchMedia("(max-width: 1050px)").matches ? 2 : 3;
+      const per = matchMedia("(max-width: 650px)").matches ? 1 : matchMedia("(max-width: 900px)").matches ? 2 : 3;
       setPosition({ per, active: Math.max(0, Math.min(experiments.length - per, Math.round(node.scrollLeft / step))) });
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };

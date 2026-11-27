@@ -25,7 +25,7 @@ import viceCityPreview from "../../assets/vice-city-gallery-preview.mp4";
 import outdrivePreview from "../../assets/outdrive-gallery-preview.mp4";
 import viceCityExperiment from "../../assets/vice-city-cover.webp";
 import { Button } from "@/components/ui/button";
-import { BuiltGlimpse } from "./built-glimpse";
+import { Recognition } from "./recognition";
 import { HeroPortrait } from "./hero-portrait";
 import { WorkGallery } from "./work-gallery";
 import { ExperimentsGallery } from "./experiments-gallery";
@@ -42,16 +42,6 @@ const projects = [
     image: alchemicThumb,
   },
   {
-    title: "ONECARE",
-    subtitle: "End-to-end Medical Tourism Platform",
-    description:
-      "Designed the service, visual experience and coded platform for an international patient journey from discovery to post-surgery care.",
-    disciplines: "Design Management · Visual Design · Web Development",
-    href: "/work/onecare" as const,
-    asset: "/assets/work/onecare.webp",
-    image: onecareThumb,
-  },
-  {
     title: "GIGGLES",
     subtitle: "Tangible Interaction Game",
     description:
@@ -62,6 +52,16 @@ const projects = [
     image: gigglesThumb,
   },
   {
+    title: "ONECARE",
+    subtitle: "End-to-end Medical Tourism Platform",
+    description:
+      "Designed the service, visual experience and coded platform for an international patient journey from discovery to post-surgery care.",
+    disciplines: "Design Management · Visual Design · Web Development",
+    href: "/work/onecare" as const,
+    asset: "/assets/work/onecare.webp",
+    image: onecareThumb,
+  },
+  {
     title: "FNP CIRCLE",
     subtitle: "Group Gifting Feature on FNP",
     description:
@@ -70,7 +70,7 @@ const projects = [
     href: "/work/fnp-circle" as const,
     asset: "/assets/work/fnp-circle.webp",
     image: fnpThumb,
-    comingSoon: true,
+    comingSoon: false,
   },
 ];
 
@@ -152,15 +152,6 @@ function AssetPlaceholder({ path, kind }: { path: string; kind: "portrait" | "pr
   );
 }
 
-function ResumeTicketLabel() {
-  return <>
-    <svg className="resume-ticket-outline" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d="M3 .75 H117 Q119.25 .75 119.25 3 V17 A5 5 0 0 0 119.25 27 V41 Q119.25 43.25 117 43.25 H3 Q.75 43.25 .75 41 V27 A5 5 0 0 0 .75 17 V3 Q.75 .75 3 .75 Z" vectorEffect="non-scaling-stroke" />
-    </svg>
-    <span>Resume</span>
-  </>;
-}
-
 function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -173,9 +164,9 @@ function Navbar() {
           <a href="#work" onClick={close}>Work</a>
           <a href="#experiments" onClick={close}>Experiments</a>
           <a href="#about" onClick={close}>About</a>
-          <ResumeLink onClick={close}><ResumeTicketLabel /></ResumeLink>
+          <ResumeLink onClick={close}>Resume</ResumeLink>
         </nav>
-        <ResumeLink className="resume-link"><ResumeTicketLabel /></ResumeLink>
+        <ResumeLink className="resume-link">Resume</ResumeLink>
         <Button variant="ghost" size="icon" className="menu-button" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
           {open ? <X /> : <Menu />}
         </Button>
@@ -190,7 +181,7 @@ function SectionHeading({ children, dark = false, className = "" }: { children: 
   return <h2 className={`section-heading ${dark ? "section-heading-light" : ""} ${className}`}>{children}</h2>;
 }
 
-const heroPhrases = ["digital products.", "tangible interactions.", "playable experiments.", "working prototypes."] as const;
+const heroPhrases = ["making sense of complexity.", "questioning assumptions.", "experimenting with ideas.", "turning thoughts into experiences."] as const;
 
 function HeroPhrase() {
   const [index, setIndex] = useState(0);
@@ -253,8 +244,8 @@ function HeroPhrase() {
 
   return (
     <span className="hero-phrase">
-      <span className="hero-phrase-sizer" aria-hidden="true">playable experiments.</span>
-      <span className={`hero-phrase-text is-${phase}`} aria-live="polite">{phrase}</span>
+      <span className="hero-phrase-sizer" aria-hidden="true" style={{ whiteSpace: "normal" }}>turning thoughts into experiences.</span>
+      <span className={`hero-phrase-text is-${phase}`} aria-live="polite" style={{ whiteSpace: "normal" }}>{phrase}</span>
     </span>
   );
 }
@@ -262,6 +253,7 @@ function HeroPhrase() {
 function Hero() {
   return (
     <section id="top" className="hero site-container" aria-labelledby="hero-title">
+      <p className="hero-availability"><span className="hero-availability-dot" aria-hidden="true" />Open to Product Design internships for 6 months</p>
       <div className="hero-copy">
         <h1 id="hero-title" className="hero-title">
           <span className="hero-headline-line">Somewhere between <em className="hero-title-accent">designing it</em></span>{" "}
@@ -269,16 +261,13 @@ function Hero() {
         </h1>
         <div className="hero-intro">
           <p className="hero-intro-lead">
-            <span className="hero-intro-line">I'm Anarghya, an engineer turned Product</span>{" "}
-            <span className="hero-intro-line">Designer who enjoys turning ideas into</span>
+            <span className="hero-intro-line">I'm Anarghya, a Product Designer</span>{" "}
+            <span className="hero-intro-line">who enjoys the journey of</span>
           </p>
           <p className="hero-intro-follow">
             <HeroPhrase />
           </p>
           <a className="hero-explore" href="#work">
-            <svg className="hero-explore-outline" viewBox="0 0 120 44" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-              <path d="M3 .75 H117 Q119.25 .75 119.25 3 V17 A5 5 0 0 0 119.25 27 V41 Q119.25 43.25 117 43.25 H3 Q.75 43.25 .75 41 V27 A5 5 0 0 0 .75 17 V3 Q.75 .75 3 .75 Z" vectorEffect="non-scaling-stroke" />
-            </svg>
             <span>Explore Work</span>
           </a>
         </div>
@@ -403,7 +392,7 @@ function ContactSection() {
         <div className="contact-copy">
           <h2 id="contact-heading">Liked the curation?</h2>
           <p>Let’s make something <em>worth exhibiting.</em></p>
-          <small>I’m open to Product Design opportunities,<br />collaborations &amp; conversations.</small>
+          <small>I’m open to <strong className="internship-highlight">Product Design internship starting Jan 2027</strong></small>
         </div>
         <ContactTicket />
       </div>
@@ -420,5 +409,5 @@ function ContactSection() {
 }
 
 export function Portfolio() {
-  return <><Navbar /><Hero /><BuiltGlimpse previews={experiments} /><WorkSection /><CapabilitySection /><ExperimentsSection /><ContactSection /></>;
+  return <><Navbar /><Hero /><Recognition /><WorkSection /><CapabilitySection /><ExperimentsSection /><ContactSection /></>;
 }

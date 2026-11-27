@@ -1,19 +1,21 @@
+import { FnpOpening, FnpStory, fnpChapters } from "./fnp-story";
 import { useEffect, useState } from "react";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
-import { AlchemicStory } from "./alchemic-story";
+import { AlchemicOpening, AlchemicStory, alchemicChapters } from "./alchemic-story";
+import { CaseStudyTracker } from "./case-study-tracker";
 import { GigglesStory } from "./giggles-story";
 import { CaseStudyContent, SectionDivider } from "./case-study-content";
 import { GigglesDivider } from "./giggles-divider";
 import { CaseStudyHeader } from "./case-study-header";
-import { CaseStudyNavigation } from "./case-study-navigation";
 import { LinedUpWork } from "./next-project";
 import { ProjectBrief } from "./project-brief";
-import { ProjectHero } from "./project-hero";
-import { ProjectMetadata } from "./project-metadata";
+import { ProjectHero, ProjectOpening } from "./project-hero";
 import "./case-study-gallery.css";
+import "../artwork-frame.css";
 
 /** Replace with the published Giggles Behance case-study URL. */
-const GIGGLES_BEHANCE_URL = "https://www.behance.net/gallery/256015117/Giggles-A-Tangible-Learning-game";
+const GIGGLES_BEHANCE_URL =
+  "https://www.behance.net/gallery/256015117/Giggles-A-Tangible-Learning-game";
 
 function BehanceLink({
   href = "https://www.behance.net/gallery/256015779/ONECARE-Medical-Tourism-Platform",
@@ -29,7 +31,7 @@ function BehanceLink({
     const section = document.getElementById("next-project");
     const observer = section
       ? new IntersectionObserver(([entry]) => {
-          setHidden(entry.isIntersecting);
+          setHidden(entry?.isIntersecting ?? false);
         })
       : null;
     observer?.observe(section!);
@@ -42,7 +44,9 @@ function BehanceLink({
 
   return (
     <>
-      <p className={hint && !hidden ? "case-behance-hint" : "case-behance-hint is-gone"}>view detailed case study</p>
+      <p className={hint && !hidden ? "case-behance-hint" : "case-behance-hint is-gone"}>
+        view detailed case study
+      </p>
       <a
         className={hidden ? "case-behance-fab is-hidden" : "case-behance-fab"}
         href={href}
@@ -50,7 +54,9 @@ function BehanceLink({
         rel="noreferrer"
         aria-label={label}
       >
-        <span className="case-behance-mark" aria-hidden="true">Bē</span>
+        <span className="case-behance-mark" aria-hidden="true">
+          Bē
+        </span>
         <span className="case-behance-rest" aria-hidden="true">
           <span className="case-behance-rest-inner">
             Detailed Case Study
@@ -64,46 +70,87 @@ function BehanceLink({
 
 function linedUpFor(study: CaseStudy) {
   const start = caseStudies.findIndex((item) => item.slug === study.slug);
-  return [1, 2, 3].map((step) => caseStudies[(start + step) % caseStudies.length]);
+  return [1, 2, 3].map((step) => caseStudies[(start + step) % caseStudies.length]!);
 }
 
 export function CaseStudyPage({ study }: { study: CaseStudy }) {
   return (
-    <article className={`case-study-shell${study.slug === "alchemic" ? " is-alchemic" : ""}${study.slug === "giggles" ? " is-giggles" : ""}${study.slug === "onecare" ? " is-onecare" : ""}`}>
+    <article
+      className={`case-study-shell${study.slug === "fnp-circle" ? " is-fnp" : ""}${study.slug === "giggles" || study.slug === "onecare" ? " has-editorial-hero" : ""}${study.slug === "alchemic" ? " is-alchemic" : ""}${study.slug === "giggles" ? " is-giggles" : ""}${study.slug === "onecare" ? " is-onecare" : ""}`}
+    >
       <CaseStudyHeader />
-      <section className="case-gallery-wall case-gallery-top" aria-label={`${study.title} project introduction`}>
+      <section
+        className="case-gallery-wall case-gallery-top"
+        aria-label={`${study.title} project introduction`}
+      >
         <div className="case-gallery-noise" aria-hidden="true" />
         <div className="case-gallery-inside">
-          <ProjectHero title={study.title} tagline={study.tagline} image={study.heroImage} />
-          <ProjectMetadata
-            projectType={study.projectType}
-            duration={study.duration}
-            team={study.team}
-            role={study.role}
-            {...(study.slug === "alchemic" ? { lineup: study.lineup, roleLabel: "Role" } : {})}
-            {...(study.slug === "giggles" ? { roleLabel: "Context" } : {})}
-          />
+          <ProjectHero title={study.title} tagline={study.tagline} image={study.heroImage}>
+            {study.slug === "alchemic" ? (
+              <AlchemicOpening />
+            ) : study.slug === "fnp-circle" ? (
+              <FnpOpening />
+            ) : (
+              <ProjectOpening study={study} />
+            )}
+          </ProjectHero>
         </div>
       </section>
       <div className="site-container case-study-body">
-        {study.slug === "alchemic" ? <AlchemicStory /> : study.slug === "giggles" ? (
+        {study.slug === "alchemic" ? (
+          <AlchemicStory />
+        ) : study.slug === "fnp-circle" ? (
+          <FnpStory />
+        ) : study.slug === "giggles" ? (
           <>
-            <ProjectBrief problem={study.problem} solution={study.solution} visual={study.briefVisual} image={study.briefImage} {...(study.briefStatement ? { statement: study.briefStatement } : {})} showHeadings={study.showBriefHeadings !== false} title="At a glance" />
+            <ProjectBrief
+              problem={study.problem}
+              solution={study.solution}
+              visual={study.briefVisual}
+              {...(study.briefImage ? { image: study.briefImage } : {})}
+              {...(study.briefStatement ? { statement: study.briefStatement } : {})}
+              showHeadings={study.showBriefHeadings !== false}
+              title="At a glance"
+            />
             <GigglesDivider />
             <GigglesStory />
           </>
         ) : (
           <>
-            <ProjectBrief problem={study.problem} solution={study.solution} visual={study.briefVisual} image={study.briefImage} {...(study.briefStatement ? { statement: study.briefStatement } : {})} showHeadings={study.showBriefHeadings !== false} {...(study.slug === "onecare" ? { title: "At a glance", demoHref: "https://anarghya19.github.io/onecare/" } : {})} />
+            <ProjectBrief
+              problem={study.problem}
+              solution={study.solution}
+              visual={study.briefVisual}
+              {...(study.briefImage ? { image: study.briefImage } : {})}
+              {...(study.briefStatement ? { statement: study.briefStatement } : {})}
+              showHeadings={study.showBriefHeadings !== false}
+              {...(study.slug === "onecare"
+                ? { title: "At a glance", demoHref: "https://anarghya19.github.io/onecare/" }
+                : {})}
+            />
             <SectionDivider />
             <CaseStudyContent slug={study.slug} sections={study.sections} />
           </>
         )}
       </div>
       <LinedUpWork studies={linedUpFor(study)} />
-      <CaseStudyNavigation slug={study.slug} sections={study.sections} />
+      <CaseStudyTracker
+        slug={study.slug}
+        sections={
+          study.slug === "alchemic"
+            ? alchemicChapters
+            : study.slug === "fnp-circle"
+              ? fnpChapters
+              : study.sections
+        }
+      />
       {study.slug === "onecare" ? <BehanceLink /> : null}
-      {study.slug === "giggles" ? <BehanceLink href={GIGGLES_BEHANCE_URL} label="Read the detailed Giggles case study on Behance" /> : null}
+      {study.slug === "giggles" ? (
+        <BehanceLink
+          href={GIGGLES_BEHANCE_URL}
+          label="Read the detailed Giggles case study on Behance"
+        />
+      ) : null}
     </article>
   );
 }

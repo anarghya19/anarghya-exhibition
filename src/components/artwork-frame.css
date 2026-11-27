@@ -1,0 +1,22 @@
+/* Shared Selected Work artwork frame: intentionally no bevels or ornaments. */
+.portfolio-artwork-frame {
+  position: relative;
+  padding: 4px;
+  border: 1px solid #bb985e;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: border-color 0.2s;
+}
+.portfolio-artwork-frame:hover,
+.collection-project:hover > .portfolio-artwork-frame,
+.lined-card:hover > .portfolio-artwork-frame,
+a:focus-visible > .portfolio-artwork-frame,
+button:focus-visible > .portfolio-artwork-frame {
+  border-color: #f2d18a;
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-artwork-frame {
+    transition: none;
+  }
+}

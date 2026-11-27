@@ -187,7 +187,7 @@ export function CaseStudyContent({ slug, sections }: { slug: string; sections: C
                   return (
                     <div key={blockIndex} className="case-type">
                       {block.faces.map((face) => (
-                        <p key={face.name} style={{ fontFamily: face.family }}>
+                        <p key={face.name} style={{ fontFamily: "var(--font-sans)" }}>
                           {face.name}
                           <span>{face.role}</span>
                         </p>

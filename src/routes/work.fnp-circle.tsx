@@ -6,7 +6,7 @@ const study = getCaseStudy("fnp-circle");
 
 export const Route = createFileRoute("/work/fnp-circle")({
   head: () => ({ meta: [
-    { title: `${study.title} — Anarghya` },
+    { title: study.slug === "onecare" ? "OneCare" : study.title },
     { name: "description", content: study.tagline },
     { property: "og:title", content: `${study.title} — Anarghya` },
     { property: "og:description", content: study.tagline },

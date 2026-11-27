@@ -19,8 +19,8 @@
 .bj-label { position: absolute; z-index: 2; color: #000; line-height: 1.4; font-family: var(--font-sans); }
 .bj-label strong { display: block; font-size: clamp(14px, 1.53vw, 22px); font-weight: 600; }
 .bj-label em { display: block; font-size: clamp(13px, 1.39vw, 20px); font-weight: 400; }
-.bj-label-1 { left: 20.313%; top: 14.608%; width: 17.675%; }
-.bj-label-2 { left: 61.613%; top: 1.379%; width: 17.675%; }
+.bj-label-1 { left: -8%; top: 14.608%; width: 19%; }
+.bj-label-2 { left: 93%; top: 1.379%; width: 21%; }
 .bj-label-3 { left: 9.95%; top: 85.936%; width: 22.153%; }
 .bj-label-4 { left: 77.85%; top: 84.733%; width: 22.153%; }
 .bj-book { left: 31.55%; top: 24.745%; width: 36.901%; height: 35.727%; pointer-events: none; }
@@ -35,10 +35,14 @@
 .capability-section:has(.bring-journey) { position: relative; isolation: isolate; z-index: 1; }
 .capability-section:has(.bring-journey)::before,
 .capability-section:has(.bring-journey)::after { content: ""; position: absolute; left: 0; width: 100%; height: clamp(38px, 4vw, 58px); background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none; z-index: 0; }
-.capability-section:has(.bring-journey)::before { top: -22px; background-image: url('../../assets/bring-journey/paper-top.webp'); filter: drop-shadow(0 -1px 1px #270b0e18); }
-.capability-section:has(.bring-journey)::after { bottom: -22px; background-image: url('../../assets/bring-journey/paper-bottom.webp'); filter: drop-shadow(0 2px 2px #270b0e24); }
+.capability-section:has(.bring-journey)::before { top: -22px; background: #FFFDF4; mask: url('../../assets/bring-journey/paper-top.webp') 0 0 / 100% 100% no-repeat; }
+.capability-section:has(.bring-journey)::after { bottom: -22px; background: #FFFDF4; mask: url('../../assets/bring-journey/paper-bottom.webp') 0 0 / 100% 100% no-repeat; }
 @media (max-width: 900px) {
   .bring-journey { height: auto; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .bj-label-1 { left: 0; top: -2%; width: 26%; }
+  .bj-label-2 { left: auto; right: 0; top: -12%; width: 26%; }
 }
 @media (max-width: 700px) {
   .bring-journey { max-width: 390px; height: 850px; aspect-ratio: auto; margin-inline: auto; }
@@ -63,4 +67,23 @@
   .bj-complete-mask { opacity: 1 !important; }
   .bj-entrance, .bj-lift { transition: none; }
   [data-journey-at][data-reached="false"] > .bj-entrance { opacity: 1; transform: none; }
+}
+
+/* Keep the whole illustrated journey within a single reading viewport. */
+.capability-section:has(.bring-journey) { padding-top:48px; }
+.capability-section .bring-stage { display:block;width:min(100%,900px,calc((100svh - 220px) * 1.308));height:auto;aspect-ratio:1250.408 / 955.563;margin:24px auto 0; }
+@media(max-width:700px) {
+ .capability-section:has(.bring-journey) { padding-top:38px; }
+ .capability-section .bring-stage { width:min(100%,390px);height:min(580px,calc(100svh - 240px));aspect-ratio:auto;margin-top:20px; }
+ .bring-journey { width:100%;height:100%; }
+ .bj-figure-1,.bj-figure-2,.bj-figure-3,.bj-figure-4 { height:20%; }
+ .bj-figure-2 { top:21.412%; }
+ .bj-figure-3 { top:47.059%; }
+ .bj-figure-4 { top:74.118%; }
+ .bj-label-1 { top:7.294%; }
+ .bj-label-2 { top:27.294%; }
+ .bj-label-3 { top:55.647%; }
+ .bj-label-4 { top:81.176%; }
+ .bj-label strong { font-size:13px; }
+ .bj-label em { font-size:11px;margin-top:3px; }
 }

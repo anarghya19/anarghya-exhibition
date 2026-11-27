@@ -28,6 +28,10 @@
   object-fit: contain;
   object-position: center bottom;
 }
+.hero .hero-portrait-v11__surface img,
+.hero-portrait-v11__pixels {
+  filter: url("#hero-portrait-matte");
+}
 .hero-portrait-v11__surface:focus-visible {
   outline: 2px solid #6f0f18;
   outline-offset: 5px;
@@ -84,7 +88,7 @@
 }
 .hero-portrait-v11__statement em {
   margin-inline: 0.1em;
-  font: italic 400 18px/1.2 var(--font-serif);
+  font: italic 400 18px/1.2 var(--font-sans);
   letter-spacing: 0;
   color: inherit;
 }
@@ -155,3 +159,11 @@
     transform: none;
   }
 }
+
+.hero-availability { display:flex;align-items:center;gap:9px;margin:0 0 16px;color:#6F0F18;font:500 12px/1.5 var(--font-sans); }
+.hero-availability-dot { flex:none;width:8px;height:8px;border-radius:50%;background:#6F0F18;animation:internship-availability-pulse 2.4s ease-in-out infinite; }
+@keyframes internship-availability-pulse { 0%,100% { transform:scale(.75);opacity:.75; } 50% { transform:scale(1.35);opacity:1; } }
+@media(max-width:767px) { .hero-availability { align-items:flex-start;font-size:11px;gap:8px; } .hero-availability-dot { margin-top:5px; } .hero .portrait-wrap { margin-bottom:38px; } }
+@media(prefers-reduced-motion:reduce) { .hero-availability-dot { animation:none; } }
+
+@media(min-width:768px) { .hero.site-container { padding-bottom:24px; } }

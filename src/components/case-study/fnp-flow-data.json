@@ -1,0 +1,226 @@
+{
+  "flows": [
+    [
+      "Setting up the group",
+      "Basic details create a shared starting point for everyone joining the gift.",
+      [
+        [
+          "01",
+          "FNP home"
+        ],
+        [
+          "02",
+          "Introducing FNP Circle"
+        ],
+        [
+          "03",
+          "Initiator onboarding"
+        ],
+        [
+          "04",
+          "Initiator · info added"
+        ],
+        [
+          "05",
+          "Profile created"
+        ],
+        [
+          "06",
+          "Occasion"
+        ],
+        [
+          "07",
+          "Gift details"
+        ],
+        [
+          "08",
+          "Setting a budget"
+        ]
+      ]
+    ],
+    [
+      "Sharing where the group already chats",
+      "The invite goes out on WhatsApp, where these conversations already happen.",
+      [
+        [
+          "09",
+          "Group created"
+        ],
+        [
+          "10",
+          "Share sheet"
+        ],
+        [
+          "11",
+          "WhatsApp chats"
+        ],
+        [
+          "12",
+          "Invite message"
+        ],
+        [
+          "13",
+          "Welcome screen"
+        ],
+        [
+          "14",
+          "Joiner onboarding"
+        ],
+        [
+          "15",
+          "Joiner · info added"
+        ],
+        [
+          "16",
+          "Redirecting to the group"
+        ]
+      ]
+    ],
+    [
+      "A shared home for the group",
+      "The home panel brings the occasion, date, budget and contributors into one place.",
+      [
+        [
+          "17",
+          "Groups for gifting"
+        ],
+        [
+          "18",
+          "Group home"
+        ]
+      ]
+    ],
+    [
+      "A quick way to understand their preferences",
+      "A short questionnaire about the recipient curates gift suggestions.",
+      [
+        [
+          "19",
+          "Questionnaire"
+        ],
+        [
+          "20",
+          "Curated suggestions"
+        ]
+      ]
+    ],
+    [
+      "Exploring one gift in detail",
+      "Members check the gift and add a reason before sharing the idea with the group.",
+      [
+        [
+          "21",
+          "Product page"
+        ],
+        [
+          "22",
+          "Gift idea with a note"
+        ]
+      ]
+    ],
+    [
+      "Where the group decides",
+      "Ideas, reasons and votes stay in the decision panel until the deadline.",
+      [
+        [
+          "23",
+          "Voting live"
+        ],
+        [
+          "24",
+          "Voting closed"
+        ]
+      ]
+    ],
+    [
+      "Contributing together",
+      "Everyone sees their share; the initiator tracks payments and sets the rules.",
+      [
+        [
+          "25",
+          "Gift chosen"
+        ],
+        [
+          "26",
+          "Payment reminder"
+        ],
+        [
+          "27",
+          "Your share"
+        ],
+        [
+          "28",
+          "Initiator options"
+        ],
+        [
+          "29",
+          "Track payments"
+        ],
+        [
+          "30",
+          "Initiator panel"
+        ],
+        [
+          "31",
+          "Payment method"
+        ],
+        [
+          "33",
+          "Paid"
+        ]
+      ]
+    ],
+    [
+      "Placing the order",
+      "Once the full amount is collected, the order is placed and tracked to the doorstep.",
+      [
+        [
+          "34",
+          "Delivery details"
+        ],
+        [
+          "35",
+          "Placing order"
+        ],
+        [
+          "36",
+          "Arriving"
+        ],
+        [
+          "37",
+          "Gift delivered"
+        ],
+        [
+          "38",
+          "Delivered in group"
+        ]
+      ]
+    ]
+  ],
+  "changes": [
+    [
+      "b30",
+      "s30",
+      "Gift limit per person",
+      "A limit on the number of gifts each person can send, within the initiator’s controls."
+    ],
+    [
+      "b20",
+      "s20",
+      "Time limit for picking gifts",
+      "A deadline for sharing gift ideas, to encourage timely voting."
+    ],
+    [
+      "b23",
+      "s23",
+      "Combine gifts into one",
+      "Members can group multiple gifts into a single gift for the recipient."
+    ],
+    [
+      "b27",
+      "s27",
+      "Personalise with a gift wrap",
+      "An option to add gift wrapping (or a cake) and a note, to personalise the gift."
+    ]
+  ]
+}

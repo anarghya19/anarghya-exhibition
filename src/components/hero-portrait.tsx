@@ -179,6 +179,14 @@ export function HeroPortrait({ src }: { src: string }) {
 
   return (
     <div ref={host} className={`portrait-wrap hero-portrait-v11${revealed ? " is-revealed" : ""}`}>
+      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
+        <defs>
+          <filter id="hero-portrait-matte" colorInterpolationFilters="sRGB">
+            {/* Match the original cream matte to the page; anchor the burgundy ink colour. */}
+            <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 0.995475113 0 0.000425872 0 0 0 1 0" />
+          </filter>
+        </defs>
+      </svg>
       <div className="hero-portrait-v11__presentation">
         <span className="hero-portrait-v11__instruction" aria-hidden="true">
           <span className="hero-portrait-v11__desktop-hint">Hover over portrait</span>
