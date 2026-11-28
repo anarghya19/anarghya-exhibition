@@ -8,6 +8,13 @@ const caseStudyPath = {
   "fnp-circle": "/work/fnp-circle",
 } as const;
 
+const descriptions: Record<string, string> = {
+  alchemic: "Making customer research insights easier for brand teams to navigate.",
+  "fnp-circle": "Making it easier for friends to contribute towards a shared gift.",
+  onecare: "Building a medical tourism experience from the ground up.",
+  giggles: "Designing a tangible game for therapist-led learning.",
+};
+
 export function LinedUpWork({ studies }: { studies: CaseStudy[] }) {
   return (
     <section
@@ -35,6 +42,7 @@ export function LinedUpWork({ studies }: { studies: CaseStudy[] }) {
                   decoding="async"
                 />
               </div>
+              <p className="case-related-description">{descriptions[study.slug]}</p>
             </Link>
           ))}
         </div>

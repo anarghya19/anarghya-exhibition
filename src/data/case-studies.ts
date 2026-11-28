@@ -1,4 +1,4 @@
-import onecareCover from "../../assets/One Care/One Care Behance/Cover for website.webp";
+import onecareCover from "../../assets/project-heroes/onecare.webp";
 import problemSolution from "../../assets/One Care/One Care Website/Problem - Solution.webp";
 import storyboard from "../../assets/One Care/One Care Website/Storyboard.webp";
 import competitorAnalysis from "../../assets/One Care/One Care Website/Competitor Analysis.webp";
@@ -19,12 +19,12 @@ import htmlCss from "../../assets/One Care/One Care Website/HTML CSS.webp";
 import mediaQuery from "../../assets/One Care/One Care Website/Media query.webp";
 import javaScript from "../../assets/One Care/One Care Website/Java Script.webp";
 import dataFlow from "../../assets/One Care/One Care Website/Data flow.webp";
-import onecareThumb from "../../assets/One care Thumbnail.webp";
-import alchemicThumb from "../../assets/Alchemic Thumbnail.webp";
-import gigglesThumb from "../../assets/Giggles Thumbnail.webp";
-import gigglesCover from "../../assets/Giggles/Cover.webp";
+import onecareThumb from "../../assets/project-heroes/onecare.webp";
+import alchemicThumb from "../../assets/project-heroes/alchemic.webp";
+import gigglesThumb from "../../assets/project-heroes/giggles.webp";
+import gigglesCover from "../../assets/project-heroes/giggles.webp";
 import gigglesBrief from "../../assets/Giggles/Problem Solution.webp";
-import fnpThumb from "../../assets/FNP Thumbnail.webp";
+import fnpThumb from "../../assets/project-heroes/fnp.webp";
 
 export type BriefVisual = "bone" | "game" | "gift" | "insight";
 

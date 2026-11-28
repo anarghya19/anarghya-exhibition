@@ -16,7 +16,7 @@ const collections: Collection[] = ["Design"];
 const design = [
   {
     href: "/work/alchemic",
-    title: "Alchemic",
+    title: "Alchemic (Summer Internship)",
     tags: ["AI Insights Platform", "Enterprise UX", "B2B SaaS"],
     description: "Making customer research insights easier for brand teams to navigate.",
   },
@@ -67,7 +67,7 @@ export function WorkGallery({ projects }: { projects: readonly Project[] }) {
     <section id="work" className="work-collection" aria-labelledby="selected-work-title">
       <div className="work-collection-wrap">
         <h2 id="selected-work-title">Selected Work</h2>
-        <div className="collection-tabs" role="tablist" aria-label="Work categories">
+        {collections.length > 1 && <div className="collection-tabs" role="tablist" aria-label="Work categories">
           {collections.map((collection, index) => (
             <button
               key={collection}
@@ -85,13 +85,13 @@ export function WorkGallery({ projects }: { projects: readonly Project[] }) {
               {collection}
             </button>
           ))}
-        </div>
+        </div>}
         <div
           key={selected}
           id="work-projects"
           className="collection-grid"
-          role="tabpanel"
-          aria-labelledby={`work-tab-${selected}`}
+          role="region"
+          aria-labelledby="selected-work-title"
         >
           {selected === "Design"
             ? design.map((item) => {
@@ -100,6 +100,9 @@ export function WorkGallery({ projects }: { projects: readonly Project[] }) {
                 return (
                   <Link key={item.href} className="collection-project" to={project.href}>
                     <div className="collection-frame portfolio-artwork-frame">
+                      {item.href === "/work/alchemic" && (
+                        <span className="collection-shipped"><span aria-hidden="true" />Shipped live</span>
+                      )}
                       <div className="collection-art">
                         <img
                           src={project.image}

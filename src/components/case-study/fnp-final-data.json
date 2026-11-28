@@ -1,0 +1,267 @@
+{
+  "F": [
+    {
+      "t": "Start a circle in one step",
+      "d": "From FNP’s home, with your FNP account.",
+      "s": [
+        [
+          "A1",
+          "Gift Together in FNP’s icon row",
+          [
+            33,
+            29
+          ]
+        ],
+        [
+          "A2",
+          "How it works, in three lines",
+          [
+            50,
+            84
+          ]
+        ],
+        [
+          "A3",
+          "Recipient, occasion, budget: one form",
+          [
+            50,
+            91
+          ]
+        ],
+        [
+          "A4",
+          "A next step appears: invite",
+          null
+        ]
+      ]
+    },
+    {
+      "t": "Join from a WhatsApp link",
+      "d": "Friends see the context, then join in one tap.",
+      "s": [
+        [
+          "A5",
+          "Share where the group already chats",
+          [
+            50,
+            81
+          ],
+          1
+        ],
+        [
+          "B1",
+          "A personal invite, not a group blast",
+          [
+            35,
+            27
+          ]
+        ],
+        [
+          "B2",
+          "Occasion, budget and who’s in",
+          null
+        ]
+      ]
+    },
+    {
+      "t": "Discover for the person",
+      "d": "Answers about Agastya shape one shared list.",
+      "s": [
+        [
+          "C1",
+          "Three quick questions",
+          [
+            50,
+            91
+          ],
+          1
+        ],
+        [
+          "C2",
+          "Picks with each person’s share",
+          [
+            75,
+            33
+          ]
+        ],
+        [
+          "C3",
+          "Every idea carries a reason",
+          null,
+          1
+        ]
+      ]
+    },
+    {
+      "t": "Decide together",
+      "d": "One deadline, visible votes, combinable ideas.",
+      "s": [
+        [
+          "D1",
+          "Home points everyone to vote",
+          [
+            50,
+            59
+          ]
+        ],
+        [
+          "D2",
+          "Reasons, votes and progress",
+          [
+            50,
+            91
+          ]
+        ],
+        [
+          "D3",
+          "Combine ideas within budget",
+          [
+            50,
+            91
+          ],
+          1
+        ],
+        [
+          "D4",
+          "The circle’s pick",
+          null
+        ]
+      ]
+    },
+    {
+      "t": "Pay your share",
+      "d": "Clear amounts for members, tracking for the host.",
+      "s": [
+        [
+          "E1",
+          "Your share and the pool",
+          [
+            50,
+            91
+          ]
+        ],
+        [
+          "E2",
+          "Pay with UPI or card",
+          [
+            50,
+            91
+          ],
+          1
+        ],
+        [
+          "E3",
+          "Host: who’s paid, auto-reminders",
+          [
+            91,
+            8
+          ]
+        ],
+        [
+          "E4",
+          "Host controls deadlines and rules",
+          null,
+          1
+        ]
+      ]
+    },
+    {
+      "t": "Deliver together",
+      "d": "Any member places the order; everyone tracks it.",
+      "s": [
+        [
+          "F1",
+          "Unlocked once everyone pays",
+          [
+            50,
+            91
+          ]
+        ],
+        [
+          "F2",
+          "Tracking lives on the circle",
+          null
+        ],
+        [
+          "F3",
+          "A moment for the whole group",
+          null
+        ]
+      ]
+    }
+  ],
+  "X": [
+    {
+      "k": "X1",
+      "n": "Member leaves",
+      "root": "Roshan leaves · share ₹342.57 → ₹399.67",
+      "b": [
+        "Invite a replacement",
+        "Recalculate, with consent",
+        "Someone covers voluntarily",
+        "Choose a cheaper gift"
+      ],
+      "on": "New share shown; top-up for payers",
+      "pro": "Consent before anyone pays more"
+    },
+    {
+      "k": "X2",
+      "n": "Tied vote",
+      "root": "Voting closes 3–3",
+      "b": [
+        "2-hour tiebreak vote",
+        "Host decides, only if agreed upfront"
+      ],
+      "on": "Tiebreak or host pick",
+      "pro": "Tiebreak by default; host choice visible to all"
+    },
+    {
+      "k": "X3",
+      "n": "Funding shortfall",
+      "root": "₹685 short at the deadline",
+      "b": [
+        "Extend, if delivery still fits",
+        "Voluntary extra contributions",
+        "Cheaper gift, with approval"
+      ],
+      "on": "Extend, split gap, or cheaper gift",
+      "pro": "Never force payers to cover the gap"
+    },
+    {
+      "k": "X4",
+      "n": "Payment failure",
+      "root": "UPI request times out",
+      "b": [
+        "Verify status first",
+        "Confirmed failed → retry",
+        "Still pending → wait, don’t retry"
+      ],
+      "on": "Says no money deducted; retry",
+      "pro": "Check status before any claim or retry"
+    },
+    {
+      "k": "X5",
+      "n": "Host leaves",
+      "root": "Host asks to leave",
+      "b": [
+        "Pick a new host",
+        "New host accepts",
+        "Admin transfers; their money handled separately"
+      ],
+      "on": "Pick a new host; money stays",
+      "pro": "Checkout never depends on the host"
+    },
+    {
+      "k": "X6",
+      "n": "Product sold out",
+      "root": "NoiseFit Mettle sold out",
+      "b": [
+        "Same item, other colour",
+        "Runner-up (₹10 more each)",
+        "Vote again"
+      ],
+      "on": "Replacement or new vote",
+      "pro": "Approval before any extra charge"
+    }
+  ]
+}

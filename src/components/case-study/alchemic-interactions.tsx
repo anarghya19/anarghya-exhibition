@@ -117,8 +117,8 @@ export function DashboardPlayback({ label, steps }: { label: string; steps: Play
         >
           <path
             d="M4 2l15 9.5-6.6 1.4L9.6 20z"
-            fill="#161513"
-            stroke="#fff"
+            fill="var(--ink)"
+            stroke="var(--cream)"
             strokeWidth="1.6"
             strokeLinejoin="round"
           />
@@ -312,12 +312,12 @@ export function TaskPerformanceChart() {
         >
           {[0, 50, 100, 150, 200].map((value) => (
             <g key={value}>
-              <line x1={px(value)} x2={px(value)} y1={20} y2={height - 36} stroke="#3A3732" />
+              <line x1={px(value)} x2={px(value)} y1={20} y2={height - 36} stroke="var(--ink-2)" />
               {(!narrow || value % 100 === 0) && (
                 <text
                   x={px(value)}
                   y={height - 14}
-                  fill="#B9B3A6"
+                  fill="var(--cream-2)"
                   fontSize="12"
                   textAnchor="middle"
                 >
@@ -328,13 +328,13 @@ export function TaskPerformanceChart() {
           ))}
           {rows.map((row, index) => {
             const y = (narrow ? 34 : 20) + ((height - 60) / 4) * (index + (narrow ? 0.55 : 0.5));
-            const color = row.bad ? "#E5533F" : "#E2AE34";
+            const color = row.bad ? "var(--ink-3)" : "var(--project-accent)";
             return (
               <g key={row.name}>
                 <text
                   x="0"
                   y={narrow ? y - 26 : y + 5}
-                  fill={row.bad ? "#E5533F" : "#fff"}
+                  fill="var(--cream)"
                   fontSize={narrow ? 12 : 14}
                   fontWeight="500"
                 >
@@ -345,8 +345,8 @@ export function TaskPerformanceChart() {
                   cx={px(row.before)}
                   cy={y}
                   r="8"
-                  fill="#24221F"
-                  stroke="#6B665D"
+                  fill="var(--ink)"
+                  stroke="var(--ink-3)"
                   strokeWidth="3"
                 />
                 <line
@@ -365,7 +365,7 @@ export function TaskPerformanceChart() {
                 <text
                   x={px(row.before)}
                   y={narrow ? y + 24 : y - 14}
-                  fill="#B9B3A6"
+                  fill="var(--cream-2)"
                   fontSize="12"
                   textAnchor={row.bad ? "end" : "middle"}
                   dx={row.bad ? -8 : 0}
@@ -375,7 +375,7 @@ export function TaskPerformanceChart() {
                 <text
                   x={px(row.after)}
                   y={narrow ? y + 24 : y - 14}
-                  fill={color}
+                  fill="var(--cream)"
                   fontSize="12"
                   fontWeight="600"
                   textAnchor={row.bad ? "start" : "middle"}
@@ -384,7 +384,7 @@ export function TaskPerformanceChart() {
                   {row.after}s
                 </text>
                 {!narrow && row.bad && (
-                  <text x={px(row.after) + 18} y={y + 6} fill={color} fontSize="12">
+                  <text x={px(row.after) + 18} y={y + 6} fill="var(--cream)" fontSize="12">
                     slower, and read 24 instead of 19
                   </text>
                 )}
@@ -421,7 +421,7 @@ export function EaseGauge({
       aria-label={`${label}: ${value} out of 7`}
     >
       <svg viewBox="0 0 150 130" aria-hidden="true">
-        <path d={path} fill="none" stroke="#3A3732" strokeWidth="12" strokeLinecap="round" />
+        <path d={path} fill="none" stroke="var(--ink-2)" strokeWidth="12" strokeLinecap="round" />
         <path
           className="gf"
           pathLength="1"
@@ -432,7 +432,7 @@ export function EaseGauge({
           strokeWidth="12"
           strokeLinecap="round"
         />
-        <text x="75" y="84" fill="#fff" fontSize="30" fontWeight="600" textAnchor="middle">
+        <text x="75" y="84" fill="var(--cream)" fontSize="30" fontWeight="600" textAnchor="middle">
           {value}
         </text>
       </svg>

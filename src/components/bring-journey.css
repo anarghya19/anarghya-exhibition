@@ -16,7 +16,7 @@
 .bj-figure-3 { left: .569%; top: 65.516%; width: 28.219%; height: 25.114%; }
 .bj-figure-3 .bj-asset { object-fit: cover; object-position: right center; }
 .bj-figure-4 { left: 53.65%; top: 71.873%; width: 32.241%; height: 28.126%; }
-.bj-label { position: absolute; z-index: 2; color: #000; line-height: 1.4; font-family: var(--font-sans); }
+.bj-label { position: absolute; z-index: 2; color: #000; line-height: 1.4; font-family:var(--font-sans); }
 .bj-label strong { display: block; font-size: clamp(14px, 1.53vw, 22px); font-weight: 600; }
 .bj-label em { display: block; font-size: clamp(13px, 1.39vw, 20px); font-weight: 400; }
 .bj-label-1 { left: -8%; top: 14.608%; width: 19%; }

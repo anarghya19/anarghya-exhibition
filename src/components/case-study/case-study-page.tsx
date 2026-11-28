@@ -1,4 +1,5 @@
-import { FnpOpening, FnpStory, fnpChapters } from "./fnp-story";
+import { FnpOpening } from "./fnp-story";
+import { FnpFinalStory as FnpStory, fnpFinalChapters as fnpChapters } from "./fnp-final-story";
 import { useEffect, useState } from "react";
 import { caseStudies, type CaseStudy } from "@/data/case-studies";
 import { AlchemicOpening, AlchemicStory, alchemicChapters } from "./alchemic-story";
@@ -16,6 +17,22 @@ import "../artwork-frame.css";
 /** Replace with the published Giggles Behance case-study URL. */
 const GIGGLES_BEHANCE_URL =
   "https://www.behance.net/gallery/256015117/Giggles-A-Tangible-Learning-game";
+
+function BackToTop() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => setVisible(window.scrollY > 400);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  if (!visible) return null;
+  return (
+    <button className="case-floating-top" type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>
+      <span className="case-floating-top-tooltip" aria-hidden="true">Back to top</span><span className="case-floating-top-arrow" aria-hidden="true">↑</span>
+    </button>
+  );
+}
 
 function BehanceLink({
   href = "https://www.behance.net/gallery/256015779/ONECARE-Medical-Tourism-Platform",
@@ -133,6 +150,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
           </>
         )}
       </div>
+      <BackToTop />
       <LinedUpWork studies={linedUpFor(study)} />
       <CaseStudyTracker
         slug={study.slug}

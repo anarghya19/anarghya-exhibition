@@ -1,3 +1,4 @@
+import alchemicHero from "../../../assets/project-heroes/alchemic.webp";
 import {
   DashboardPlayback,
   BeforeAfter,
@@ -33,19 +34,19 @@ export function AlchemicOpening() {
           <div className="htop">
             <h1>{"Making AI-generated research easier to find, interpret and verify"}</h1>
             <div className="tags">
-              <span className="tag">{"Internship project · Alchemic"}</span>
-              <span className="tag">{"Enterprise UX · B2B SaaS"}</span>
-              <span className="tag live">{"Shipped live · June 2026"}</span>
+              <span className="tag">Enterprise UX</span>
+              <span className="tag">B2B SaaS</span>
             </div>
           </div>
           <div className="hgrid">
             <div className="hframe portfolio-artwork-frame">
+              <span className="tag live alchemic-hero-shipped">Shipped live · June 2026</span>
               <ZoomImage
                 className="zoom"
-                src="/assets/alchemic-case/1997594139591bb0.webp"
-                width="1440"
-                height="900"
-                alt="Redesigned Deck report with chapter navigation and evidence panel"
+                src={alchemicHero}
+                width="1672"
+                height="941"
+                alt="Alchemic research report with chapter navigation and supporting evidence on a gold background"
               />
             </div>
             <dl className="meta">
@@ -68,7 +69,7 @@ export function AlchemicOpening() {
             </dl>
           </div>
         </div>
-        <p className="confidentiality-note">Internal product and client work are confidential.</p>
+        <p className="confidentiality-note"><strong>Internal product and client work are confidential.</strong><span>This case study uses dummy data and primarily highlights the design process followed.</span></p>
       </header>
     </div>
   );
@@ -909,11 +910,11 @@ export function AlchemicStory() {
                 {"Before"}
               </span>
               <span>
-                <i style={{ background: "#E2AE34" }}></i>
+                <i style={{ background: "var(--project-accent)" }}></i>
                 {"After, faster"}
               </span>
               <span>
-                <i style={{ background: "#E5533F" }}></i>
+                <i style={{ background: "var(--ink-3)" }}></i>
                 {"After, slower"}
               </span>
             </div>
@@ -922,8 +923,8 @@ export function AlchemicStory() {
             <div>
               <h4>{"Perceived ease, out of 7"}</h4>
               <div className="gauges">
-                <EaseGauge value={2.1} color="#6B665D" label="Before" />
-                <EaseGauge value={5.4} color="#E2AE34" label="After" />
+                <EaseGauge value={2.1} color="var(--ink-3)" label="Before" />
+                <EaseGauge value={5.4} color="var(--project-accent)" label="After" />
               </div>
             </div>
             <div>

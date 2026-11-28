@@ -6,17 +6,10 @@ import portrait from "../../assets/Anarghya Profile.webp";
 import goldenDot from "../../assets/Golden dot.png";
 import { BringJourney } from "./bring-journey";
 import favicon from "../../assets/Favicon.png";
-import figmaIcon from "../../assets/Figma.webp";
-import illustratorIcon from "../../assets/Illustrator.webp";
-import stitchIcon from "../../assets/Stitch.webp";
-import cursorIcon from "../../assets/Cursor.webp";
-import figmaMakeIcon from "../../assets/Figma make.webp";
-import lovableIcon from "../../assets/Lovable.webp";
-import onecareThumb from "../../assets/One care Thumbnail.webp";
-import alchemicThumb from "../../assets/Alchemic Thumbnail.webp";
-import gigglesThumb from "../../assets/Giggles Thumbnail.webp";
-import fnpThumb from "../../assets/FNP Thumbnail.webp";
-import inviteCard from "../../assets/Exhibition invite card footer.webp";
+import onecareThumb from "../../assets/project-heroes/onecare.webp";
+import alchemicThumb from "../../assets/project-heroes/alchemic.webp";
+import gigglesThumb from "../../assets/project-heroes/giggles.webp";
+import fnpThumb from "../../assets/project-heroes/fnp.webp";
 import outdriveExperiment from "../../assets/outdrive-cover.webp";
 import jurassicExperiment from "../../assets/Jurassic escape - Desktop final.webp";
 import jurassicVideo from "../../assets/The Jurassic Escape desktop (1)-compressed.mp4";
@@ -29,6 +22,7 @@ import { Recognition } from "./recognition";
 import { HeroPortrait } from "./hero-portrait";
 import { WorkGallery } from "./work-gallery";
 import { ExperimentsGallery } from "./experiments-gallery";
+import "./homepage-layout.css";
 
 const projects = [
   {
@@ -72,20 +66,6 @@ const projects = [
     image: fnpThumb,
     comingSoon: false,
   },
-];
-
-const tools = [
-  { name: "Figma", src: figmaIcon },
-  { name: "Illustrator", src: illustratorIcon },
-  { name: "Google Stitch", src: stitchIcon },
-  { name: "Cursor", src: cursorIcon },
-  { name: "Figma Make", src: figmaMakeIcon },
-  { name: "Lovable", src: lovableIcon },
-];
-
-const experience = [
-  { company: "Alchemic", role: "Product Design Intern", dates: "May – July 2026" },
-  { company: "Dategain", role: "UI/UX Design Intern", dates: "June – July 2025" },
 ];
 
 const experiments = [
@@ -335,33 +315,7 @@ function CapabilitySection() {
         <div className="bring-stage">
           <BringJourney />
         </div>
-        <div className="bring-meta">
-          <div>
-            <h3 className="bring-kicker">Tools box</h3>
-            <div className="tool-row">
-              {tools.map((tool) => (
-                <span key={tool.name} className="tool-hit">
-                  <img className="tool-icon" src={tool.src} alt={tool.name} width={72} height={72} loading="lazy" decoding="async" />
-                  <span className="tool-label" aria-hidden="true">{tool.name}</span>
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <h3 className="bring-kicker">Experience</h3>
-            <div className="experience-list">
-              {experience.map((job) => (
-                <div key={job.company} className="experience-row">
-                  <div>
-                    <h4>{job.company}</h4>
-                    <p>{job.role}</p>
-                  </div>
-                  <p className="experience-dates">{job.dates}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
+
       </div>
     </section>
   );
@@ -373,14 +327,13 @@ function ExperimentsSection() {
 
 function ContactTicket() {
   return (
-    <div className="contact-ticket">
-      <img className="ticket-card" src={inviteCard} alt="" loading="lazy" decoding="async" />
-      <div className="ticket-title"><span>Thanks for Visiting</span><strong>Curated by Anarghya</strong></div>
-      <div className="ticket-divider" />
-      <div className="ticket-links">
-        <p>Say Hello at<br /><a href="mailto:anarghya002@gmail.com">anarghya002@gmail.com</a></p>
-        <p>Take with you<br /><ResumeLink /></p>
+    <div className="museum-ticket">
+      <div className="museum-ticket-main">
+        <span className="museum-ticket-eyebrow">Thanks for Visiting</span>
+        <strong>Curated by<br />Anarghya</strong>
+        <div className="museum-ticket-contact"><span>Say Hello at</span><a href="mailto:anarghya002@gmail.com">anarghya002@gmail.com</a></div>
       </div>
+      <div className="museum-ticket-stub"><span>Take with you</span><ResumeLink /><div className="museum-ticket-barcode" aria-hidden="true" /></div>
     </div>
   );
 }
@@ -392,7 +345,6 @@ function ContactSection() {
         <div className="contact-copy">
           <h2 id="contact-heading">Liked the curation?</h2>
           <p>Let’s make something <em>worth exhibiting.</em></p>
-          <small>I’m open to <strong className="internship-highlight">Product Design internship starting Jan 2027</strong></small>
         </div>
         <ContactTicket />
       </div>
@@ -409,5 +361,5 @@ function ContactSection() {
 }
 
 export function Portfolio() {
-  return <><Navbar /><Hero /><Recognition /><WorkSection /><CapabilitySection /><ExperimentsSection /><ContactSection /></>;
+  return <div className="homepage" id="homepage"><Navbar /><Hero /><Recognition /><WorkSection /><CapabilitySection /><ExperimentsSection /><ContactSection /></div>;
 }

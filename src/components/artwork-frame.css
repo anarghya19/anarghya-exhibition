@@ -13,7 +13,7 @@
 .lined-card:hover > .portfolio-artwork-frame,
 a:focus-visible > .portfolio-artwork-frame,
 button:focus-visible > .portfolio-artwork-frame {
-  border-color: #f2d18a;
+  border-color: #bb985e;
 }
 @media (prefers-reduced-motion: reduce) {
   .portfolio-artwork-frame {

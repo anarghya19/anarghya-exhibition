@@ -45,3 +45,13 @@
 .work-collection .collection-award { width:68px;top:8px;right:8px; }
 @media(min-width:900px) { .work-collection .collection-award { width:80px;top:10px;right:10px; } }
 @media(max-width:650px) { .work-collection .collection-award { width:52px;top:8px;right:8px; } }
+
+.collection-frame { position:relative; }
+.collection-shipped { position:absolute;top:12px;left:12px;z-index:2;display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border-radius:999px;background:#FFFDF4;color:#65554B;font:500 12px/18px var(--font-sans);box-shadow:0 1px 5px #0002; }
+.collection-shipped > span { width:7px;height:7px;border-radius:50%;background:#29964B; }
+.work-collection .collection-grid { margin-top:28px; }
+/* Share heading-row height within each desktop/tablet pair of projects. */
+@media(min-width:651px) {
+ .work-collection .collection-project { display:grid;grid-template-rows:subgrid;grid-row:span 3;row-gap:0; }
+ .work-collection .collection-project-heading { align-self:start; }
+}

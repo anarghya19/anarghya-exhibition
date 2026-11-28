@@ -137,13 +137,13 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1.46;
-  object-fit: contain;
+  object-fit: cover;
   background: #faf4ed;
 }
 
 .case-gallery-header a:focus-visible,
 .case-gallery-wall a:focus-visible,
-.case-gallery-wall button:focus-visible { outline: 2px solid #e8c592; outline-offset: 6px; }
+.case-gallery-wall button:focus-visible { outline: 2px solid #bb985e; outline-offset: 6px; }
 @media (max-width: 760px) {
   .case-gallery-inside,
   .case-gallery-header .case-study-nav { width: min(calc(100% - 32px), 520px); }
@@ -182,7 +182,7 @@
   .case-gallery-bottom h2 { font-size: 30px; }
 }
 
-.is-onecare .case-brief-live-demo { display: inline-block; margin-top: 16px; font-family: "Plus Jakarta Sans", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
+.is-onecare .case-brief-live-demo { display: inline-block; margin-top: 16px; font-family:"Plus Jakarta Sans", sans-serif; font-size: 20px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Shared two-column opening, matching the Alchemic presentation. */
 .has-editorial-hero .case-gallery-top { padding:0; }
@@ -208,3 +208,25 @@
  .has-editorial-hero .case-gallery-top .case-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:600px) { .has-editorial-hero .case-study-body { width:calc(100% - 40px); } }
+
+/* Brand surfaces retain readable, neutral title emphasis. */
+
+@media (min-width:768px) and (max-width:1219px) {
+ .case-study-tracker-toggle { display:none; }
+ .case-study-tracker nav,.case-study-tracker.is-dark nav { display:flex;flex-direction:row;gap:24px;height:52px;align-items:center;overflow-x:auto;overflow-y:hidden;padding:0 24px;white-space:nowrap; }
+ .case-study-tracker a { flex-shrink:0;padding:8px 0; }
+ .case-study-tracker a[aria-current]::before { top:auto;bottom:2px;width:100%;height:2px; }
+}
+
+.case-gallery-bottom .case-related-description { margin:18px 0 0;color:#f8e8db;font:400 16px/1.6 var(--font-sans); }
+
+
+.case-floating-top { position:fixed;right:24px;bottom:96px;z-index:45;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 14px;border:1px solid #6F0F18;border-radius:30px;background:#FFFDF4;color:#6F0F18;font:500 14px/22px var(--font-sans);box-shadow:0 3px 14px #0002;cursor:pointer; }
+.case-floating-top-arrow { display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#6F0F18;color:#FFFDF4;font-size:26px; }
+.case-floating-top:focus-visible { outline:2px solid #6F0F18;outline-offset:4px; }
+@media(max-width:767px) { .case-floating-top { right:16px;bottom:88px;font-size:12px;gap:8px; } .case-floating-top-arrow { width:36px;height:36px; } }
+
+.case-floating-top { bottom:24px;padding:0;gap:0;border:0;background:transparent; }
+.case-floating-top-tooltip { position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:6px;background:#6F0F18;color:#FFFDF4;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none; }
+.case-floating-top:hover .case-floating-top-tooltip,.case-floating-top:focus-visible .case-floating-top-tooltip { opacity:1;visibility:visible; }
+@media(max-width:767px) { .case-floating-top { bottom:20px;gap:0; } }

@@ -1,10 +1,10 @@
 /* Easel geometry and lighting ported from experiments-easel-fixed.zip. */
 .experiments-easel {
-  --gold: #d5ac70;
-  --cream: #fff2dc;
   --floor-top: 19%;
   --wood: #9b683a
-}
+;
+  --gold: #d5ac70;
+  --cream: #fff2dc; --easel-height:clamp(300px,calc(100svh - 230px),430px)}
 .experiments-easel * {
   box-sizing: border-box
 }
@@ -414,14 +414,14 @@
 }
 .experiments-easel {
   color: var(--cream);
-  font-family: var(--font-sans);
+  font-family:var(--font-sans);
   scroll-margin-top: -4px;
 }
 .experiments-easel .gallery-shell, .experiments-easel {
   min-height: calc(100svh - 72px);
 }
 .experiments-easel .gallery-header h2 {
-  font-family: var(--font-sans);
+  font-family:var(--font-sans);
   font-size: 36px;
   font-style: italic;
   color: var(--cream);

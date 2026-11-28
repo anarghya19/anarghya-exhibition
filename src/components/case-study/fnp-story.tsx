@@ -1,3 +1,4 @@
+import fnpHero from "../../../assets/project-heroes/fnp.webp";
 import { useEffect, useRef } from "react";
 import { ZoomImage } from "./alchemic-interactions";
 import { FnpFlows, FnpChanges, FnpCount } from "./fnp-interactions";
@@ -27,31 +28,13 @@ export function FnpOpening() {
             </h1>
             <div className="tags">
               <span className="tag top">{"★ Top Fellow project · NextLeap"}</span>
-              <span className="tag">{"FNP Circle · Let’s make it special. Together!"}</span>
-              <span className="tag">{"Mobile · 3 weeks"}</span>
+              <span className="tag">E commerce</span>
+              <span className="tag">Feature Design</span>
             </div>
           </div>
           <div className="hgrid">
-            <div className="trio">
-              <img
-                src="/assets/fnp-case/a22d006ea58d2978.webp"
-                alt="FNP Circle group home showing occasion, budget and contributors"
-                width="393"
-                height="852"
-              />
-              <img
-                src="/assets/fnp-case/b40d3c4692292f14.webp"
-                alt="Decision panel with gift ideas and live vote counts"
-                width="393"
-                height="852"
-              />
-              <img
-                src="/assets/fnp-case/ab16aa2f51112a4f.webp"
-                alt="Payment tab showing each person's share and the group wallet"
-                width="393"
-                height="852"
-              />
-              <span className="hand">{"pick · vote · pay, in one place"}</span>
+            <div className="fnp-cover portfolio-artwork-frame">
+              <img src={fnpHero} alt="FNP Circle gift voting screen with shared gift choices and contribution details" width="1672" height="941" fetchPriority="high" decoding="async" />
             </div>
             <dl className="meta">
               <div>
@@ -580,7 +563,7 @@ export function FnpStory() {
                 <em>{"Emotions"}</em>
                 <div className="curve">
                   <svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
-                    <line x1="0" y1="85" x2="600" y2="85" stroke="#E8E7E0" strokeDasharray="4 5" />
+                    <line x1="0" y1="85" x2="600" y2="85" stroke="var(--line)" strokeDasharray="4 5" />
                     <path
                       className="ln"
                       pathLength="1"

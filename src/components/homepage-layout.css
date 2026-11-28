@@ -1,0 +1,142 @@
+/* Homepage alignment only: case-study routes do not render this wrapper. */
+.homepage#homepage { --home-width:1120px;--home-gutter:40px;font-family:var(--font-sans); }
+.homepage#homepage :is(.site-container,.bring-wrap,.work-collection-wrap,.gallery-shell) {
+ width:min(var(--home-width),calc(100% - var(--home-gutter) * 2));max-width:none;margin-inline:auto;
+}
+.homepage#homepage .work-collection { padding-inline:0; }
+.homepage#homepage .gallery-shell { padding-inline:0; }
+.homepage#homepage .hero {
+ margin-top:0;margin-bottom:0;padding-top:88px;padding-bottom:16px;
+ grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"copy portrait";
+ column-gap:56px;row-gap:40px;align-items:start;
+}
+.homepage#homepage .hero-copy { display:flex;grid-area:copy;flex-direction:column;gap:36px;align-self:center;min-width:0; }
+.homepage#homepage .hero-title { top:0;font-size:42px;line-height:1.2;letter-spacing:-.02em; }
+.homepage#homepage .hero-headline-line { white-space:normal; }
+.homepage#homepage .hero-intro { top:0;align-self:stretch;margin:0;max-width:100%; }
+.homepage#homepage .hero-intro-lead { font-size:18px;line-height:1.5; }
+.homepage#homepage .hero-intro-line { display:inline;white-space:normal; }
+.homepage#homepage .hero-phrase { font-size:26px;line-height:1.3; }
+.homepage#homepage .hero-explore { top:0;margin-top:24px;margin-bottom:0;font-size:16px;height:48px; }
+.homepage#homepage .portrait-wrap { top:0;width:100%;height:auto;aspect-ratio:auto;margin:0;align-self:end; }
+.homepage#homepage .hero-portrait-v11__presentation { position:relative;top:0;width:100%; }
+.homepage#homepage .hero-availability { top:24px;font-size:14px;padding-inline:0; }
+.homepage#homepage .hero-portrait-v11__label { font-size:12px;letter-spacing:.04em; }
+.homepage#homepage :is(#recognition-title,#selected-work-title,#about-heading,#experiments-heading,#contact-heading) {
+ font-size:34px;font-weight:600;line-height:1.25;letter-spacing:-.02em;
+}
+.homepage#homepage :is(#recognition h3,.collection-project h3) { font-size:20px;line-height:1.4;font-weight:600; }
+.homepage#homepage :is(#recognition p,.collection-project p) { font-size:16px;line-height:1.6; }
+.homepage#homepage #recognition .detail { font-size:14px; }
+.homepage#homepage .collection-tags span { font-size:12px; }
+.homepage#homepage .bring-meta { grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px; }
+.homepage#homepage .bring-kicker { font-size:20px;line-height:1.4; }
+.homepage#homepage .tool-row { gap:16px;flex-wrap:wrap; }
+.homepage#homepage .tool-icon { width:56px;height:56px; }
+.homepage#homepage .experience-row { gap:20px;align-items:start; }
+.homepage#homepage .experience-row h4 { font-size:18px;line-height:1.4; }
+.homepage#homepage .experience-row p { font-size:16px;line-height:1.5; }
+.homepage#homepage .contact-top { grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px; }
+.homepage#homepage .contact-ticket { width:100%;max-width:480px;justify-self:end;transform:none; }
+.homepage#homepage .contact-copy > p { font-size:22px;line-height:1.5; }
+.homepage#homepage .contact-copy small { font-size:18px;line-height:1.5;margin-top:24px; }
+.homepage#homepage .ticket-title strong { font-size:28px;line-height:1.25; }
+.homepage#homepage .ticket-title span { font-size:16px;line-height:1.5; }
+.homepage#homepage .ticket-links :is(p,a) { font-size:13px;line-height:1.5; }
+.homepage#homepage .footer-row { gap:24px; }
+.homepage#homepage .footer-row :is(p,nav) { font-size:14px; }
+@media(max-width:1100px) {
+ .homepage#homepage { --home-gutter:32px; }
+ .homepage#homepage .hero { grid-template-columns:minmax(0,1fr) 280px;column-gap:32px; }
+ .homepage#homepage .hero-title { font-size:36px; }
+ .homepage#homepage :is(#recognition-title,#selected-work-title,#about-heading,#experiments-heading,#contact-heading) { font-size:30px; }
+ .homepage#homepage .bring-meta,.homepage#homepage .contact-top { gap:40px; }
+ .homepage#homepage .ticket-title strong { font-size:24px; }
+ .homepage#homepage .ticket-links { gap:12px; }
+}
+@media(max-width:900px) {
+ .homepage#homepage .hero { grid-template-areas:"copy portrait";row-gap:32px; }
+ .homepage#homepage .bring-meta,.homepage#homepage .contact-top { grid-template-columns:1fr; }
+ .homepage#homepage .contact-ticket { justify-self:start; }
+ .homepage#homepage .bring-meta { margin-top:40px; }
+}
+@media(max-width:767px) {
+ .homepage#homepage { --home-gutter:20px; }
+ .homepage#homepage .hero { grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "portrait";padding-top:76px;padding-bottom:16px;row-gap:28px; }
+ .homepage#homepage .hero-title { font-size:32px; }
+ .homepage#homepage .hero-intro-lead { font-size:16px; }
+ .homepage#homepage .hero-phrase { font-size:22px; }
+ .homepage#homepage .portrait-wrap { width:min(100%,270px);justify-self:center;margin-top:12px; }
+ .homepage#homepage .hero-availability { top:20px;font-size:12px; }
+ .homepage#homepage :is(#recognition-title,#selected-work-title,#about-heading,#experiments-heading,#contact-heading) { font-size:28px; }
+ .homepage#homepage :is(#recognition h3,.collection-project h3) { font-size:18px; }
+ .homepage#homepage .experience-row p { font-size:14px; }
+ .homepage#homepage .tool-icon { width:48px;height:48px; }
+ .homepage#homepage .contact-copy > p { font-size:20px; }
+ .homepage#homepage .contact-copy small { font-size:16px; }
+ .homepage#homepage .ticket-title { transform:translateY(6px); }
+ .homepage#homepage .ticket-title strong { font-size:24px; }
+ .homepage#homepage .ticket-links :is(p,a) { font-size:12px; }
+ .homepage#homepage .footer-row { flex-direction:column;align-items:start; }
+ .homepage#homepage .footer-row nav { gap:24px;flex-wrap:wrap; }
+}
+
+/* Reference-inspired ticket geometry, expressed through the portfolio's own type and colours. */
+.homepage#homepage .contact-top { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:center; }
+.homepage#homepage .museum-ticket {
+ --ticket-paper:#eee5c5;--ticket-cut:var(--cream);
+ position:relative;display:grid;grid-template-columns:minmax(0,1fr) 96px;
+ width:100%;max-width:620px;min-height:240px;padding:24px;
+ background:linear-gradient(115deg,#641b27,#390b14);color:var(--ticket-paper);
+ mask:radial-gradient(circle 14px at 0 0,transparent 98%,#000) top left,
+ radial-gradient(circle 14px at 100% 0,transparent 98%,#000) top right,
+ radial-gradient(circle 14px at 0 100%,transparent 98%,#000) bottom left,
+ radial-gradient(circle 14px at 100% 100%,transparent 98%,#000) bottom right;
+ mask-size:51% 51%;mask-repeat:no-repeat;
+}
+.homepage#homepage .museum-ticket-main { display:flex;flex-direction:column;justify-content:space-between;align-items:start;gap:20px;min-width:0;padding:0 24px 0 0; }
+.homepage#homepage .museum-ticket-eyebrow { font-size:13px;line-height:1.4; }
+.homepage#homepage .museum-ticket-main > strong { font-size:34px;font-weight:400;line-height:1.05;letter-spacing:-.04em; }
+.homepage#homepage .museum-ticket-contact { display:flex;flex-direction:column;gap:8px;padding-bottom:4px;font-size:12px;line-height:1.5; }
+.homepage#homepage .museum-ticket-contact a { color:inherit;text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere; }
+.homepage#homepage .museum-ticket-stub { position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:18px;padding:8px 0 8px 28px;border-left:1px dashed #eee5c580;font-size:12px; }
+.homepage#homepage .museum-ticket-stub::before,.homepage#homepage .museum-ticket-stub::after { content:"";position:absolute;left:-16px;width:30px;height:30px;border-radius:50%;background:var(--ticket-cut); }
+.homepage#homepage .museum-ticket-stub::before { top:-39px; }
+.homepage#homepage .museum-ticket-stub::after { bottom:-39px; }
+.homepage#homepage .museum-ticket-stub a { color:inherit;font-size:18px;font-weight:500;text-decoration:underline;text-underline-offset:5px; }
+.homepage#homepage .museum-ticket-barcode { width:40px;flex:1;min-height:90px;max-height:130px;background:repeating-linear-gradient(to bottom,var(--ticket-paper) 0 3px,transparent 3px 6px,var(--ticket-paper) 6px 8px,transparent 8px 13px,var(--ticket-paper) 13px 18px,transparent 18px 21px); }
+@media(max-width:900px) {
+ .homepage#homepage .contact-top { grid-template-columns:minmax(0,1fr);gap:28px; }
+}
+@media(max-width:767px) {
+ .homepage#homepage .hero-copy { gap:28px; }
+ .homepage#homepage .museum-ticket { grid-template-columns:minmax(0,1fr) 58px;padding:20px;min-height:240px; }
+ .homepage#homepage .museum-ticket-main { gap:24px;padding:0 16px 0 0; }
+ .homepage#homepage .museum-ticket-eyebrow { justify-self:start;font-size:12px; }
+ .homepage#homepage .museum-ticket-main > strong { font-size:30px; }
+ .homepage#homepage .museum-ticket-contact { justify-self:start;font-size:12px;gap:4px; }
+ .homepage#homepage .museum-ticket-stub { padding:0 0 0 14px;font-size:12px;text-align:center; }
+ .homepage#homepage .museum-ticket-stub a { font-size:14px; }
+ .homepage#homepage .museum-ticket-barcode { width:28px; }
+ .homepage#homepage .museum-ticket-stub::before { top:-35px; }
+ .homepage#homepage .museum-ticket-stub::after { bottom:-35px; }
+}
+
+.homepage#homepage .hero-portrait-v11__caption { min-height:42px; }
+
+/* Keep the complete mobile introduction within the initial viewport. */
+@media(max-width:767px) {
+ .homepage#homepage .hero { padding-top:42px;padding-bottom:8px;row-gap:12px; }
+ .homepage#homepage .hero-availability { top:8px;font-size:12px;line-height:1.4; }
+ .homepage#homepage .hero-copy { gap:16px; }
+ .homepage#homepage .hero-title { font-size:26px;line-height:1.15; }
+ .homepage#homepage .hero-intro-lead { font-size:14px;line-height:1.45; }
+ .homepage#homepage .hero-phrase { font-size:20px;line-height:1.2;margin-top:4px; }
+ .homepage#homepage .hero-explore { height:40px;width:138px;font-size:14px;margin-top:12px; }
+ .homepage#homepage .portrait-wrap { width:clamp(140px,calc((100svh - 460px) * .777),240px);margin-top:8px; }
+ .homepage#homepage .hero-portrait-v11__caption { min-height:32px; }
+ .homepage#homepage .hero-portrait-v11__label { font-size:12px; }
+ .homepage#homepage .hero-portrait-v11__statement { font-size:12px;line-height:1.35; }
+ .homepage#homepage .hero-portrait-v11__statement em { font-size:12px; }
+ .homepage#homepage .hero-portrait-v11__instruction { font-size:12px;top:-16px; }
+}

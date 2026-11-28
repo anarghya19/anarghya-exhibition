@@ -20,6 +20,7 @@ export function CaseStudyTracker({
       if (!content || !next) return;
       setVisible(
         content.getBoundingClientRect().top < 200 &&
+          (content.querySelector("[data-tracker-end]")?.getBoundingClientRect().top ?? Infinity) > innerHeight &&
           next.getBoundingClientRect().top > innerHeight * 0.62,
       );
       let current = 0;
@@ -56,7 +57,7 @@ export function CaseStudyTracker({
         aria-controls="case-study-chapters"
         onClick={() => setOpen((value) => !value)}
       >
-        Chapters {open ? "−" : "+"}
+        {chapters[active]?.navTitle ?? chapters[active]?.title ?? "Chapters"} {open ? "−" : "+"}
       </button>
       <nav id="case-study-chapters" aria-label="Case study sections">
         {chapters.map((chapter, index) => (
@@ -71,8 +72,11 @@ export function CaseStudyTracker({
               if (!target) return;
               const header =
                 document.querySelector(".case-study-header")?.getBoundingClientRect().height ?? 64;
+              const chapterBar = matchMedia("(max-width: 1219px)").matches
+                ? document.querySelector(".case-study-tracker")?.getBoundingClientRect().height ?? 0
+                : 0;
               window.scrollTo({
-                top: target.getBoundingClientRect().top + scrollY - header - 12,
+                top: target.getBoundingClientRect().top + scrollY - header - chapterBar - 12,
                 behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
                   ? "instant"
                   : "smooth",

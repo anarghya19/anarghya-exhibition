@@ -160,10 +160,12 @@
   }
 }
 
-.hero-availability { display:flex;align-items:center;gap:9px;margin:0 0 16px;color:#6F0F18;font:500 12px/1.5 var(--font-sans); }
-.hero-availability-dot { flex:none;width:8px;height:8px;border-radius:50%;background:#6F0F18;animation:internship-availability-pulse 2.4s ease-in-out infinite; }
+.hero-availability { display:flex;align-items:center;gap:9px;margin:0 0 16px;color:#000000;font:500 12px/1.5 var(--font-sans); }
+.hero-availability-dot { flex:none;width:8px;height:8px;border-radius:50%;background:#29964B;animation:internship-availability-pulse 2.4s ease-in-out infinite; }
 @keyframes internship-availability-pulse { 0%,100% { transform:scale(.75);opacity:.75; } 50% { transform:scale(1.35);opacity:1; } }
 @media(max-width:767px) { .hero-availability { align-items:flex-start;font-size:11px;gap:8px; } .hero-availability-dot { margin-top:5px; } .hero .portrait-wrap { margin-bottom:38px; } }
 @media(prefers-reduced-motion:reduce) { .hero-availability-dot { animation:none; } }
 
-@media(min-width:768px) { .hero.site-container { padding-bottom:24px; } }
+/* Include the caption and its hover state before the next section begins. */
+@media(min-width:768px) { .hero.site-container { padding-bottom:80px; } }
+@media(min-width:1200px) and (max-width:1350px) { .hero.site-container { padding-bottom:112px; } }
