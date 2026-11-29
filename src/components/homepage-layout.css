@@ -140,3 +140,7 @@
  .homepage#homepage .hero-portrait-v11__statement em { font-size:12px; }
  .homepage#homepage .hero-portrait-v11__instruction { font-size:12px;top:-16px; }
 }
+
+@media(max-width:1023px) {
+ .homepage#homepage .portrait-wrap { justify-self:end;margin-inline:0; }
+}

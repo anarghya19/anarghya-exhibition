@@ -27,6 +27,12 @@ const design = [
     description: "Making it easier for friends to contribute towards a shared gift.",
   },
   {
+    href: "/work/ethical-ai",
+    title: "Ethical AI",
+    tags: ["Human-AI Interaction", "Responsible Design"],
+    description: "Designing boundaries for conversational AI, informed by 98 survey responses and 8 interviews.",
+  },
+  {
     href: "/work/onecare",
     title: "OneCare",
     tags: ["System Design", "Healthcare UX"],
@@ -95,6 +101,22 @@ export function WorkGallery({ projects }: { projects: readonly Project[] }) {
         >
           {selected === "Design"
             ? design.map((item) => {
+                if (item.href === "/work/ethical-ai") return (
+                  <article key={item.href} className="collection-project collection-project--progress">
+                    <div className="collection-frame portfolio-artwork-frame">
+                      <span className="collection-shipped collection-progress"><span aria-hidden="true" />Under progress</span>
+                      <div className="collection-art collection-ethical-preview">
+                        <img src="/assets/ethical-ai-preview.webp" alt="Blurred tablet showing a ChatGPT conversation" loading="lazy" />
+                        <span className="collection-completion">Coming soon</span>
+                      </div>
+                    </div>
+                    <div className="collection-project-heading">
+                      <h3>{item.title}</h3>
+                      <div className="collection-tags" aria-label="Project categories">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
+                    </div>
+                    <p>Designing boundaries for conversational AI, informed by <strong>98 survey responses and 8 interviews.</strong></p>
+                  </article>
+                );
                 const project = projects.find((project) => project.href === item.href);
                 if (!project) return null;
                 return (
