@@ -230,3 +230,17 @@
 .case-floating-top-tooltip { position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:6px 10px;border-radius:6px;background:#6F0F18;color:#FFFDF4;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none; }
 .case-floating-top:hover .case-floating-top-tooltip,.case-floating-top:focus-visible .case-floating-top-tooltip { opacity:1;visibility:visible; }
 @media(max-width:767px) { .case-floating-top { bottom:20px;gap:0; } }
+
+/* One consistent gap below the main navigation for every case-study hero. */
+.case-study-shell { --case-hero-top-gap:32px; }
+.case-study-shell .case-gallery-top { margin-top:0;padding-top:0; }
+.case-study-shell .case-gallery-top .case-intro { margin-top:0; }
+.case-study-shell.is-alchemic .alchemic-opening .editorial-hero,
+.case-study-shell.is-fnp .fnp-opening .fnp-hero,
+.case-study-shell.has-editorial-hero .case-editorial-opening { padding-top:var(--case-hero-top-gap); }
+.case-study-shell.is-alchemic .alchemic-opening .htop,
+.case-study-shell.is-fnp .fnp-opening .htop { margin-top:0; }
+
+/* Keep the case-study navigation opaque and vertically balanced at every scroll position. */
+.case-study-shell .case-gallery-header.case-study-header { padding-block:0;background:radial-gradient(ellipse 100% 105% at 43% 44%,#842c37 0%,#641b27 54%,#390b14 100%); }
+.case-study-shell .case-gallery-header .case-study-nav { height:100%;align-items:center; }
